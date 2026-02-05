@@ -1,0 +1,57 @@
+@@include('html/partials/header.html')
+@@include('html/components/_theme-selector.html')
+<section class="sign-up">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-8 mx-auto">
+                <div class="sign-up__form common-form">
+                    <div class="form-inner">
+                        <h4 class="form-heading text-center">Sing Up</h4>
+                        <div>
+                            <label for="" class="custom-label">Name *</label>
+                            <input type="text" class="custom-input" placeholder="infodemo@gmail.com">
+                        </div>
+                        <div>
+                            <label for="" class="custom-label">Email *</label>
+                            <input type="email" class="custom-input" placeholder="infodemo@gmail.com">
+                        </div>
+                        <div>
+                            <label for="" class="custom-label">Password *</label>
+                            <input type="password" class="custom-input" placeholder="xxxxxxxx">
+                        </div>
+                        <div>
+                            <label for="" class="custom-label">Repeat Password *</label>
+                            <input type="password" class="custom-input" placeholder="xxxxxxxx">
+                        </div>
+                        <div>
+                            <label for="" class="custom-label">Confirm Password *</label>
+                            <input type="email" class="custom-input" placeholder="xxxxxxxx">
+                        </div>
+                        <div class="form-check custom-form-check">
+                            <input class="form-check-input custom-form-check-input" type="checkbox" id="rememberMe">
+                            <label class="custom-label" for="rememberMe">By signing up I accept the terms of use & the
+                                privacy policy.</label>
+                        </div>
+
+                        <div class="sign-up__btn">
+                            <button type="button" class="sass-btn-one">Login</button>
+                        </div>
+                        <div class="divider title-m text-center">OR</div>
+                        <div class="social-login d-flex justify-content-center">
+                            <button type="button" class="btn btn-social">
+                                <iconify-icon icon="flat-color-icons:google" width="24" height="24" />
+                            </button>
+                            <button type="button" class="btn btn-social">
+                                <iconify-icon icon="logos:facebook" width="24" height="24" />
+                            </button>
+                            <button type="button" class="btn btn-social">
+                                <iconify-icon icon="devicon:linkedin" width="24" height="24" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@@include('html/partials/footer.html')

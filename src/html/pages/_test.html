@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Testimonials — arrows fixed</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Slick CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+
+    <style>
+        :root {
+            --orange: #FF8F6B;
+            --dark: #12132D;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            color: var(--dark);
+            background: #fff;
+        }
+
+        .testimonial-area {
+            position: relative;
+            padding: 90px 0;
+            overflow: hidden;
+        }
+
+        /* faint background label */
+        .testimonial-area::before {
+            content: "TESTIMONIALS";
+            position: absolute;
+            top: 28px;
+            left: 48px;
+            font-size: 110px;
+            font-weight: 700;
+            color: rgba(240, 240, 240, 0.6);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        /* vertical "Testimonials" on left */
+        .vertical-text {
+            position: absolute;
+            left: 0;
+            top: 40%;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 13px;
+            color: #5b6bd1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .testimonial-left {
+            z-index: 2;
+        }
+
+        .testimonial-left h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .testimonial-left h2 span {
+            color: var(--orange);
+        }
+
+        .testimonial-left p {
+            color: #666;
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        /* clients */
+        .client-slider {
+            margin-top: 6px;
+        }
+
+        .client-item {
+            text-align: center;
+            outline: none;
+            padding: 0 8px;
+        }
+
+        .client-item img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform .28s ease, box-shadow .28s ease;
+        }
+
+        .client-item h5 {
+            margin-top: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .client-item p {
+            color: #777;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .client-item.slick-current img {
+            transform: scale(1.04);
+            box-shadow: 0 12px 30px rgba(17, 24, 39, 0.08);
+            border: 3px solid rgba(255, 143, 107, 0.15);
+        }
+
+        /* default slick dots - hide the built-in container if using custom */
+        .client-slider .slick-dots {
+            margin-top: 18px;
+        }
+
+        .client-slider .slick-dots li button:before {
+            font-size: 9px;
+            color: #bbb;
+        }
+
+        .client-slider .slick-dots li.slick-active button:before {
+            color: var(--orange);
+        }
+
+        /* RIGHT: quote box */
+        .quote-box {
+            background: var(--orange);
+            color: #fff;
+            border-radius: 10px;
+            padding: 36px 36px 72px 36px;
+            /* leave space at bottom for nav */
+            position: relative;
+            min-height: 340px;
+            z-index: 1;
+        }
+
+        .quote-box::before {
+            content: "“";
+            position: absolute;
+            left: 20px;
+            top: 12px;
+            font-size: 64px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .quote-box::after {
+            content: "”";
+            position: absolute;
+            right: 20px;
+            bottom: 24px;
+            font-size: 64px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .quote-slider p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* CUSTOM NAVIGATOR (ARROWS + DOTS) - centered at bottom of quote-box */
+        .custom-slick-navigator {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 3;
+            pointer-events: auto;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            transition: background .18s ease, transform .12s ease;
+            color: #fff;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: #fff;
+        }
+
+        /* custom dots container (slick will append li) */
+        .custom-slick-dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .custom-slick-dots li {
+            list-style: none;
+        }
+
+        .custom-slick-dots button {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(255, 255, 255, 0.45);
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .custom-slick-dots li.slick-active button {
+            background: #fff;
+            width: 12px;
+            height: 12px;
+        }
+
+        @media(max-width:991px) {
+            .testimonial-area::before {
+                display: none;
+            }
+
+            .vertical-text {
+                display: none;
+            }
+
+            .quote-box {
+                padding-bottom: 76px;
+            }
+
+            .custom-slick-navigator {
+                bottom: 8px;
+            }
+        }
+
+        @media(max-width:575px) {
+            .client-item img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="testimonial-area">
+        <span class="vertical-text">Testimonials</span>
+
+        <div class="container">
+            <div class="row align-items-center gx-5">
+                <!-- LEFT -->
+                <div class="col-lg-7 testimonial-left">
+                    <h2>Words From Our <span>Happy Clients</span></h2>
+                    <p>Our customers inspire us every day. Here's what they have to say about how our tools help them
+                        plan smarter, collaborate better, and deliver faster.</p>
+
+                    <!-- CLIENTS (slider-for / nav) -->
+                    <div class="client-slider slider-for">
+                        <div class="client-item">
+                            <img src="https://randomuser.me/api/portraits/men/31.jpg" alt="Nolan">
+                            <h5>Nolan Rosser</h5>
+                            <p>CEO at CollabSuite</p>
+                        </div>
+
+                        <div class="client-item">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Tiana">
+                            <h5>Tiana Arcand</h5>
+                            <p>CEO at CollabSuite</p>
+                        </div>
+
+                        <div class="client-item">
+                            <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Cooper">
+                            <h5>Cooper</h5>
+                            <p>CEO at CollabSuite</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="col-lg-5">
+                    <div class="quote-box">
+                        <!-- QUOTES (slider-nav / content) -->
+                        <div class="quote-slider slider-nav">
+                            <div>
+                                <p>Our clients love how effortlessly they can manage their work with our platform. From
+                                    startups to large enterprises, users praise the intuitive design, powerful
+                                    automation, and real-time collaboration features that simplify daily operations.
+                                    Many have reported faster project delivery, improved team communication, and
+                                    measurable growth after switching to our solution.</p>
+                            </div>
+
+                            <div>
+                                <p>The platform transformed our workflow. The intuitive UI and solid automation saved us
+                                    time and improved coordination across remote teams.</p>
+                            </div>
+
+                            <div>
+                                <p>Amazing — secure, reliable, and simple to use. The whole company adopted it in days
+                                    and we saw measurable productivity gains within a month.</p>
+                            </div>
+                        </div>
+
+                        <!-- CUSTOM NAV (arrows + dots) -->
+                        <div class="custom-slick-navigator" role="navigation" aria-label="testimonial navigation">
+                            <button class="nav-btn custom-prev" aria-label="Previous testimonial">
+                                <!-- left arrow svg -->
+                                <svg viewBox="0 0 20 20">
+                                    <path d="M13.3 16.3L7.6 10.6l5.7-5.7-1.4-1.4L4.8 10.6l7.1 7.1z" />
+                                </svg>
+                            </button>
+
+                            <ul class="custom-slick-dots"></ul>
+
+                            <button class="nav-btn custom-next" aria-label="Next testimonial">
+                                <!-- right arrow svg -->
+                                <svg viewBox="0 0 20 20">
+                                    <path d="M6.7 3.7l5.7 5.7-5.7 5.7 1.4 1.4 7.1-7.1L8.1 2.3z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- jQuery + Slick -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <script>
+        $(function () {
+            var $client = $('.client-slider');
+            $client.slick({
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                asNavFor: '.quote-slider',
+                focusOnSelect: true,
+                centerMode: false,
+                arrows: false,
+                dots: false,
+                responsive: [
+                    { breakpoint: 992, settings: { slidesToShow: 2 } },
+                    { breakpoint: 576, settings: { slidesToShow: 1 } }
+                ]
+            });
+
+            // initialize quote slider (main) — append dots into custom container
+            $quote.slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                asNavFor: '.client-slider',
+                arrows: false,
+                dots: true,
+                appendDots: $dotsContainer,
+                customPaging: function (i) { return '<button type="button" aria-label="Go to slide ' + (i + 1) + '"></button>'; },
+                fade: true,
+                adaptiveHeight: true,
+                autoplay: false
+            });
+
+            // wire custom prev/next to the quote slider (asNavFor will sync the client slider)
+            $('.custom-prev').on('click', function () { $quote.slick('slickPrev'); });
+            $('.custom-next').on('click', function () { $quote.slick('slickNext'); });
+
+            // small accessibility: allow keyboard left/right when focus is inside nav
+            $('.custom-slick-navigator').on('keydown', function (e) {
+                if (e.key === 'ArrowLeft') $quote.slick('slickPrev');
+                if (e.key === 'ArrowRight') $quote.slick('slickNext');
+            });
+        }); var $quote = $('.quote-slider');
+        var $dotsContainer = $('.custom-slick-dots');
+
+        // initialize client slider (nav)
+
+    </script>
+</body>
+
+</html>

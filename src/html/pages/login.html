@@ -1,0 +1,46 @@
+@@include('html/partials/header.html')
+@@include('html/components/_theme-selector.html')
+<section class="login">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-8 mx-auto">
+                <div class="login__form common-form">
+                    <div class="form-inner">
+                        <h4 class="form-heading text-center">Login</h4>
+                        <div>
+                            <label for="" class="custom-label">Email *</label>
+                            <input type="email" class="custom-input" placeholder="infodemo@gmail.com">
+                        </div>
+                        <div>
+                            <label for="" class="custom-label">Password *</label>
+                            <input type="password" class="custom-input" placeholder="xxxxxxxx">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input custom-form-check-input" type="checkbox" id="rememberMe">
+                                <label class="custom-label" for="rememberMe">Remember me</label>
+                            </div>
+                            <a href="#" class="custom-label">Forgot password?</a>
+                        </div>
+                        <div class="contact__send-btn">
+                            <button type="button" class="sass-btn-one">Login</button>
+                        </div>
+                        <div class="divider title-m text-center">OR</div>
+                        <div class="social-login d-flex justify-content-center">
+                            <button type="button" class="btn btn-social">
+                                <iconify-icon icon="flat-color-icons:google" width="24" height="24" />
+                            </button>
+                            <button type="button" class="btn btn-social">
+                                <iconify-icon icon="logos:facebook" width="24" height="24" />
+                            </button>
+                            <button type="button" class="btn btn-social">
+                                <iconify-icon icon="devicon:linkedin" width="24" height="24" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@@include('html/partials/footer.html')
